@@ -12,7 +12,7 @@ function Users() {
     //const data = await res.json();
     //console.log(data.users);
 
-    const data = await axios.get("http://localhost:8000/api/v1/users");
+    const data = await axios.get(`${process.env.API_URL}/api/v1/users`);
     console.log(data.data.users); // data aik variable ha or dosra data us ka ander hota ha usa access karta hain 
     setUsers(data.data.users);
   }
@@ -20,7 +20,7 @@ function Users() {
     fetchUsers();
   }, [])
  async  function deleteUser(id){
-    const res = await axios.delete(`http://localhost:8000/api/v1/users/${id}`);
+    const res = await axios.delete(`${process.env.API_URL}/api/v1/users/${id}`);
     const singleUser = users.filter((mereUser) => mereUser._id !==id);  //filter karna sa ya line add karna sa user delete karna ka bad page reload nhi karna para ga 
     setUsers(singleUser);
     toast.success("user deleted successfully!");
