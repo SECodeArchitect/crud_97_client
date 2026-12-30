@@ -12,7 +12,7 @@ function Users() {
     //const data = await res.json();
     //console.log(data.users);
 
-    const data = await axios.get(`${process.env.API_URL}/api/v1/users`);
+    const data = await axios.get(`${import.meta.env.VITE_API_URL}/api/v1/users`);
     console.log(data.data.users); // data aik variable ha or dosra data us ka ander hota ha usa access karta hain 
     setUsers(data.data.users);
   }
@@ -33,11 +33,11 @@ function Users() {
         <Button variant='secondary' onClick={ ()=> navigate("/create")}>Create</Button>
 
       </div>
-      <div className="users flex flex-wrap w-[95%] mx-auto gap-2"> {/*  map karna sa database ma jitna user bana hon ga utna cards create ho jain ga  */}
+      <div  className="users flex flex-wrap w-[95%] mx-auto gap-2"> {/*  map karna sa database ma jitna user bana hon ga utna cards create ho jain ga  */}
         {
           users.map((mereUser) => {
             return (
-              <Card style={{ width: '18rem' }}>
+              <Card  key={mereUser._id} style={{ width: '18rem' }}>
                 <Card.Body>
                   <Card.Title>{mereUser.firstName}</Card.Title>
                   <Card.Text> {mereUser.lastName} </Card.Text>
