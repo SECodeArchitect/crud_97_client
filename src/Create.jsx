@@ -21,7 +21,7 @@ function Create() {
     }
      async function submitHandler(e){
        e.preventDefault();
-        await axios.post(`${process.env.API_URL}/api/v1/create`,user);  //yahan backend ka url likhna ha
+        await axios.post(`${import.meta.env.VITE_API_URL}/api/v1/create`,user);  //yahan backend ka url likhna ha
 
         console.log("data has been saved in the database")
         toast.success("User has been created successfully");

@@ -24,7 +24,7 @@ function EditUser() {
     }
      async function submitHandler(e){
        e.preventDefault();
-        await axios.patch(`${process.env.API_URL}/api/v1/users/${params.id}`,user);  //yahan backend ka url likhna ha
+        await axios.patch(`${import.meta.env.VITE_API_URL}/api/v1/users/${params.id}`,user);  //yahan backend ka url likhna ha
 
         toast.success("User has been updated successfully");
         setUser({
@@ -36,7 +36,7 @@ function EditUser() {
     navigate("/");   // is navigate sa jab ap form fill karain ga to automatically jo path ap is bracket ma likhain ga wohi screen ae gai gi jesa home / is sa 
     }
   async  function getSingleUser(){
-const res = await axios.get(`${process.env.API_URL}/api/v1/users/${params.id}`)
+const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/v1/users/${params.id}`)
 console.log(res.data.user);
 setUser(res.data.user);
     }

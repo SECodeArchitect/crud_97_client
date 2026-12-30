@@ -20,7 +20,7 @@ function Users() {
     fetchUsers();
   }, [])
  async  function deleteUser(id){
-    const res = await axios.delete(`${process.env.API_URL}/api/v1/users/${id}`);
+    const res = await axios.delete(`${import.meta.env.VITE_API_URL}/api/v1/users/${id}`);
     const singleUser = users.filter((mereUser) => mereUser._id !==id);  //filter karna sa ya line add karna sa user delete karna ka bad page reload nhi karna para ga 
     setUsers(singleUser);
     toast.success("user deleted successfully!");
